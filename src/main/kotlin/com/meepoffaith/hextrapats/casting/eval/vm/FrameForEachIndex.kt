@@ -7,6 +7,7 @@ import at.petrak.hexcasting.api.casting.eval.vm.CastingVM
 import at.petrak.hexcasting.api.casting.eval.vm.ContinuationFrame
 import at.petrak.hexcasting.api.casting.eval.vm.FrameEvaluate
 import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation
+import at.petrak.hexcasting.api.casting.iota.DoubleIota
 import at.petrak.hexcasting.api.casting.iota.Iota
 import at.petrak.hexcasting.api.casting.iota.ListIota
 import at.petrak.hexcasting.api.utils.TreeList
@@ -60,13 +61,13 @@ data class FrameForEachIndex(
                 .pushFrame(FrameForEachIndex(data.cdr, code, stack, index + 1, newAcc))
                 // and prep the Thoth'd code block for evaluation.
                 .pushFrame(FrameEvaluate(code, true))
-            Triple(data.car, harness.image, cont2)
+            Triple(listOf(data.car, DoubleIota(index.toDouble())), harness.image, cont2)
         } else {
             // Else, dump our final list onto the stack.
-            Triple(ListIota(newAcc), harness.image, continuation)
+            Triple(listOf(ListIota(newAcc)), harness.image, continuation)
         }
         val tStack = stack.toMutableList()
-        tStack.add(stackTop)
+        tStack.addAll(stackTop)
         return CastResult(
             ListIota(code),
             newCont,
