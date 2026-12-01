@@ -1,0 +1,50 @@
+{
+  "name": "pages.hextrapats.hextrapats_ent_categorization.title",
+  "category": "hexcasting:patterns",
+  "icon": "minecraft:book",
+  "sortnum": 6,
+  "advancement": "hexcasting:root",
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hextrapats:check_entity/animal",
+      "anchor": "hextrapats:check_entity/animal",
+      "input": "entity",
+      "output": "bool",
+      "text": "hextrapats.page.basic.check_entity/animal"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hextrapats:check_entity/monster",
+      "anchor": "hextrapats:check_entity/monster",
+      "input": "entity",
+      "output": "bool",
+      "text": "hextrapats.page.basic.check_entity/monster"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hextrapats:check_entity/item",
+      "anchor": "hextrapats:check_entity/item",
+      "input": "entity",
+      "output": "bool",
+      "text": "hextrapats.page.basic.check_entity/item"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hextrapats:check_entity/player",
+      "anchor": "hextrapats:check_entity/player",
+      "input": "entity",
+      "output": "bool",
+      "text": "hextrapats.page.basic.check_entity/player"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hextrapats:check_entity/living",
+      "anchor": "hextrapats:check_entity/living",
+      "input": "entity",
+      "output": "bool",
+      "text": "hextrapats.page.basic.check_entity/living"
+    }
+  ]
+}
