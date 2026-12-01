@@ -199,11 +199,11 @@
       },
       categorization: {
         "check_entity/": {
-          animal: "Returns true if the entity $(l:patterns/entites#hexcasting:get_entity/animal)is an animal/$, otherwise returns false.",
-          monster: "Returns true if the entity $(l:patterns/entites#hexcasting:get_entity/monster)is a monster/$, otherwise returns false.",
-          item: "Returns true if the entity $(l:patterns/entites#hexcasting:get_entity/item)is an item/$, otherwise returns false.",
-          player: "Returns true if the entity $(l:patterns/entites#hexcasting:get_entity/player)is a player/$, otherwise returns false.",
-          living: "Returns true if the entity $(l:patterns/entites#hexcasting:get_entity/living)is a living creature/$, otherwise returns false."
+          animal: "Returns true if the entity $(l:patterns/entities#hexcasting:get_entity/animal)is an animal/$, otherwise returns false.",
+          monster: "Returns true if the entity $(l:patterns/entities#hexcasting:get_entity/monster)is a monster/$, otherwise returns false.",
+          item: "Returns true if the entity $(l:patterns/entities#hexcasting:get_entity/item)is an item/$, otherwise returns false.",
+          player: "Returns true if the entity $(l:patterns/entities#hexcasting:get_entity/player)is a player/$, otherwise returns false.",
+          living: "Returns true if the entity $(l:patterns/entities#hexcasting:get_entity/living)is a living creature/$, otherwise returns false."
         }
       }
     }
