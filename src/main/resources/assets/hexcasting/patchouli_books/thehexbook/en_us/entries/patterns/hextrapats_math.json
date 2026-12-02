@@ -47,19 +47,46 @@
       "text": "hextrapats.page.math.decrement"
     },
     {
+      "type": "patchouli:empty"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hextrapats:min",
+      "anchor": "hextrapats:min",
+      "input": "num|vec, num|vec",
+      "output": "num|vec",
+      "text": "hextrapats.page.math.min.1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hextrapats.page.math.min.2"
+    },
+    {
+      "type": "hexcasting:pattern",
+      "op_id": "hextrapats:max",
+      "anchor": "hextrapats:max",
+      "input": "num|vec, num|vec",
+      "output": "num|vec",
+      "text": "hextrapats.page.math.max.1"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "hextrapats.page.math.max.2"
+    },
+    {
       "type": "hexcasting:pattern",
       "op_id": "hextrapats:round/int",
       "anchor": "hextrapats:round/int",
-      "input": "num/vec",
-      "output": "num/vec",
+      "input": "num|vec",
+      "output": "num|vec",
       "text": "hextrapats.page.math.round/int"
     },
     {
       "type": "hexcasting:pattern",
       "op_id": "hextrapats:round/exact",
       "anchor": "hextrapats:round/exact",
-      "input": "num/vec, num",
-      "output": "num/vec",
+      "input": "num|vec, num",
+      "output": "num|vec",
       "text": "hextrapats.page.math.round/exact"
     },
     {
@@ -82,8 +109,8 @@
       "type": "hexcasting:manual_pattern",
       "op_id": "hextrapats:scientific_exp",
       "anchor": "hextrapats:scientific_exp",
-      "input": "num/vec",
-      "output": "num/vec",
+      "input": "num|vec",
+      "output": "num|vec",
       "text": "hextrapats.page.math.scientific_exp",
       "patterns": [
         {
