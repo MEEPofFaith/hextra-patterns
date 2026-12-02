@@ -40,6 +40,14 @@
     },
     {
       "type": "hexcasting:pattern",
+      "op_id": "hextrapats:waste_ops",
+      "anchor": "hextrapats:waste_ops",
+      "input": "num",
+      "output": "",
+      "text": "hextrapats.page.meta.waste_ops"
+    },
+    {
+      "type": "hexcasting:pattern",
       "op_id": "hextrapats:index_for_each",
       "anchor": "hextrapats:index_for_each",
       "input": "[pattern], list",
