@@ -25,7 +25,7 @@ object OpLimitHalt : Action {
         //Copied from OpHalt
         var newStack = stack.toList()
         var newCont = continuation
-        if(image.opsConsumed < limit){
+        if((env.maxOpCount() - image.opsConsumed) < limit){
             var done = false
             while (!done && newCont is SpellContinuation.NotDone) {
                 // Kotlin Y U NO destructuring assignment
