@@ -67,6 +67,8 @@ object Patterns {
     val VEC_LEN = register("vec/set/len", "qqqqqawqaqw", HexDir.EAST)
     val ROUND_INT = register("round/int", "qdwae", HexDir.EAST)
     val ROUND_EXACT = register("round/exact", "eawdq", HexDir.EAST)
+    val MIN = register("min", "awqwa", HexDir.NORTH_WEST)
+    val MAX = register("max", "dwewd", HexDir.NORTH_EAST)
 
     fun init(){
         register("deg_to_rad", "qqqqqdwdq", HexDir.WEST, OpDegRad)

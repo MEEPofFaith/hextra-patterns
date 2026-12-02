@@ -21,7 +21,7 @@ import com.meepoffaith.hextrapats.util.MultiPreds
 import net.minecraft.util.math.Vec3d
 import java.util.function.BiFunction
 
-class Vec3BoolArithmetic : Arithmetic {
+object Vec3BoolArithmetic : Arithmetic {
     private val OPS = listOf(
         GREATER,
         LESS,

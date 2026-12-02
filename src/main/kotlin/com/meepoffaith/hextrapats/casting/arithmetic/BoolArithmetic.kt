@@ -10,7 +10,7 @@ import com.meepoffaith.hextrapats.init.Patterns.IN_RANGE
 import com.meepoffaith.hextrapats.init.Patterns.OUT_RANGE
 
 
-class BoolArithmetic : Arithmetic {
+object BoolArithmetic : Arithmetic {
     private val OPS = listOf(
         IN_RANGE,
         OUT_RANGE
