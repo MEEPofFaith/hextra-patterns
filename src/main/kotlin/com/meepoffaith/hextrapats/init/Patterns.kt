@@ -7,9 +7,11 @@ import at.petrak.hexcasting.api.casting.castables.OperationAction
 import at.petrak.hexcasting.api.casting.iota.Vec3Iota
 import at.petrak.hexcasting.api.casting.math.HexDir
 import at.petrak.hexcasting.api.casting.math.HexPattern
+import at.petrak.hexcasting.common.casting.actions.selectors.OpGetEntitiesBy
 import at.petrak.hexcasting.common.lib.hex.HexActions
 import com.meepoffaith.hextrapats.HextraPats
 import com.meepoffaith.hextrapats.casting.actions.NoConsOperationAction
+import com.meepoffaith.hextrapats.casting.actions.entitytype.OpIsEntityCategory
 import com.meepoffaith.hextrapats.casting.actions.eval.OpConditionalEval
 import com.meepoffaith.hextrapats.casting.actions.eval.OpConditionalHalt
 import com.meepoffaith.hextrapats.casting.actions.eval.OpForEachIndex
@@ -131,6 +133,12 @@ object Patterns {
         register("raycast/outaxis", "weddqdd", HexDir.EAST, OpOutlineAxisRaycast)
         register("entity/look_angles", "waa", HexDir.EAST, OpEntityLookAngles)
         register("entity/body_yaw", "wdd", HexDir.EAST, OpEntityBodyYaw)
+
+        register("check_entity/animal", "eeeeeadeddwa", HexDir.NORTH_EAST, OpIsEntityCategory(OpGetEntitiesBy::isAnimal))
+        register("check_entity/monster", "eeeeeadeddwq", HexDir.NORTH_EAST, OpIsEntityCategory(OpGetEntitiesBy::isMonster))
+        register("check_entity/item", "eeeeeadeddww", HexDir.NORTH_EAST, OpIsEntityCategory(OpGetEntitiesBy::isItem))
+        register("check_entity/player", "eeeeeadeddwe", HexDir.NORTH_EAST, OpIsEntityCategory(OpGetEntitiesBy::isPlayer))
+        register("check_entity/living", "eeeeeadeddwd", HexDir.NORTH_EAST, OpIsEntityCategory(OpGetEntitiesBy::isLiving))
     }
 
     private fun register(name: String, signature: String, startDir: HexDir, action: Action){

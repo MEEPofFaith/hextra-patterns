@@ -12,7 +12,8 @@
     "hextrapats_sets.title": "Hash Set Manipulation",
     "hextrapats_meta.title": "Hextra Meta-Evaluation",
     "hextrapats_nulls.title": "Null Coercion",
-    "hextrapats_stackmanip.title": "Hextra Stack Manipulation"
+    "hextrapats_stackmanip.title": "Hextra Stack Manipulation",
+    "hextrapats_categorization.title": "Entity Categorization"
   },
   hextrapats: {
     page: {
@@ -195,6 +196,15 @@
           "": "A family of patterns that takes the Nth iota from the top of the stack, determined by the length of the head, and duplicates it in place. The copy will be created right above the original iota.",
           details: "The first pattern is identical to $(l:patterns/stackmanip#hexcasting:duplicate)$(action)Gemini Decomposition/$.$(br2)The second pattern, with a head length of 1, duplicates the first iota from the top. [1, 0] becomes [1, 1, 0].$(br2)The third pattern follows this. [2, 1, 0] becomes [2, 2, 1, 0]."
         }
+      },
+      categorization: {
+        "check_entity/": {
+          animal: "Returns true if the entity $(l:patterns/entities#hexcasting:get_entity/animal)is an animal/$, otherwise returns false.",
+          monster: "Returns true if the entity $(l:patterns/entities#hexcasting:get_entity/monster)is a monster/$, otherwise returns false.",
+          item: "Returns true if the entity $(l:patterns/entities#hexcasting:get_entity/item)is an item/$, otherwise returns false.",
+          player: "Returns true if the entity $(l:patterns/entities#hexcasting:get_entity/player)is a player/$, otherwise returns false.",
+          living: "Returns true if the entity $(l:patterns/entities#hexcasting:get_entity/living)is a living creature/$, otherwise returns false."
+        }
       }
     }
   },
@@ -326,7 +336,15 @@
         "capsizing/copy": "Capsizing Gambit II",
         dredging: "Dredging Gambit",
         "dredging/copy": "Dredging Gambit II",
-        duplicate_at: "Angler's Gambit"
+        duplicate_at: "Angler's Gambit",
+
+        "check_entity/": {
+          animal: "Category Purification: Animal",
+          monster: "Category Purification: Monster",
+          item: "Category Purification: Item",
+          player: "Category Purification: Player",
+          living: "Category Purification: Living"
+        }
       },
 
       "book.hextrapats:": {
@@ -369,6 +387,14 @@
           vec: "Vacant Refl.: Vec. Set",
           entity: "Vacant Refl.: Ent. Set"
         },
+
+        "check_entity/": {
+          animal: "Category Purif.: Animal",
+          monster: "Category Purif.: Monster",
+          item: "Category Purif.: Item",
+          player: "Category Purif.: Player",
+          living: "Category Purif.: Living"
+        }
       }
     },
     "special.hextrapats:": {
