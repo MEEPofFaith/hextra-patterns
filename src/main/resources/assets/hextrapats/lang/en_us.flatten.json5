@@ -79,6 +79,14 @@
         invert: "Multiplies the number/vector by -1.",
         increment: "Adds 1.",
         decrement: "Subtracts by 1.",
+        min: {
+          "1": "Returns the smaller of two numbers.",
+          "2": "As such:$(li)With two numbers at the top of the stack, returns the lesser of the two.$(li)With a number and a vector, removes the number from the stack and compares it to each element of the vector.$(li)With two vectors, combines them by taking the lesser of each corresponding component. (i.e. (3, 8, 5), (4, 2, 9) → (3, 2, 5))"
+        },
+        max: {
+          "1": "Returns the larger of two numbers.",
+          "2": "As such:$(li)With two numbers at the top of the stack, returns the greater of the two.$(li)With a number and a vector, removes the number from the stack and compares it to each element of the vector.$(li)With two vectors, combines them by taking the greater of each corresponding component."
+        },
         "round/": {
           int: "Rounds a number to the nearest integer. If passed a vector, rounds each of its components instead.",
           exact: "Rounds a number to the nearest multiple of the second number. If passed a vector, rounds each of its components instead."
@@ -284,6 +292,8 @@
           int: "Rounding Purification",
           exact: "Rounding Distillation"
         },
+        min: "Min Distillation",
+        max: "Max Distillation",
 
         swap_vec_list: "Vector Purification",
 

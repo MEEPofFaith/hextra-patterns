@@ -9,7 +9,7 @@ import com.meepoffaith.hextrapats.casting.arithmetic.operators.set.*
 import com.meepoffaith.hextrapats.init.Patterns.SET_INSERT_RET
 import com.meepoffaith.hextrapats.init.Patterns.SET_REMOVE_RET
 
-class SetArithmetic : Arithmetic {
+object SetArithmetic : Arithmetic {
     private val OPS = listOf(
         ADD,
         SUB,

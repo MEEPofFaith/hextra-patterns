@@ -18,6 +18,8 @@ import com.meepoffaith.hextrapats.init.Patterns.APPROACH
 import com.meepoffaith.hextrapats.init.Patterns.DECREMENT
 import com.meepoffaith.hextrapats.init.Patterns.INCREMENT
 import com.meepoffaith.hextrapats.init.Patterns.INVERT
+import com.meepoffaith.hextrapats.init.Patterns.MAX
+import com.meepoffaith.hextrapats.init.Patterns.MIN
 import com.meepoffaith.hextrapats.init.Patterns.ROUND_EXACT
 import com.meepoffaith.hextrapats.init.Patterns.ROUND_INT
 import com.meepoffaith.hextrapats.util.MathUtils
@@ -25,10 +27,12 @@ import com.meepoffaith.hextrapats.util.MathUtils.roundToInterval
 import com.meepoffaith.hextrapats.util.MultiPreds
 import java.util.function.DoubleBinaryOperator
 import java.util.function.DoubleUnaryOperator
+import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToLong
 
 
-class NumArithmetic : Arithmetic {
+object NumArithmetic : Arithmetic {
     private val OPS = listOf(
         INVERT,
         INCREMENT,
@@ -37,7 +41,9 @@ class NumArithmetic : Arithmetic {
         ANGLE_DIST,
         ANGLE_APPROACH,
         ROUND_INT,
-        ROUND_EXACT
+        ROUND_EXACT,
+        MIN,
+        MAX
     );
 
     override fun arithName() = "hextrapats_double_math"
@@ -53,6 +59,8 @@ class NumArithmetic : Arithmetic {
         ANGLE_APPROACH -> OperatorTurn
         ROUND_INT -> make1{ d -> d.roundToLong().toDouble() }
         ROUND_EXACT -> make2{ a, b -> a.roundToInterval(b) }
+        MIN -> make2{ a, b -> min(a, b) }
+        MAX -> make2{ a, b -> max(a, b)}
         else -> throw InvalidOperatorException("$pattern is not a valid operator in Arithmetic $this.")
     }
 

@@ -13,6 +13,7 @@ import at.petrak.hexcasting.common.lib.hex.HexIotaTypes.DOUBLE
 import at.petrak.hexcasting.common.lib.hex.HexIotaTypes.VEC3
 import com.meepoffaith.hextrapats.casting.arithmetic.operators.vec.OperatorApproachVec
 import com.meepoffaith.hextrapats.casting.arithmetic.operators.vec.OperatorTurnVec
+import com.meepoffaith.hextrapats.casting.arithmetic.operators.vec.OperatorHextraVec3Delegating
 import com.meepoffaith.hextrapats.init.Patterns.ANGLE_APPROACH
 import com.meepoffaith.hextrapats.init.Patterns.ANGLE_DIST
 import com.meepoffaith.hextrapats.init.Patterns.APPROACH
@@ -22,6 +23,8 @@ import com.meepoffaith.hextrapats.init.Patterns.CONSTRUCT_ABOUT_Z
 import com.meepoffaith.hextrapats.init.Patterns.DECREMENT
 import com.meepoffaith.hextrapats.init.Patterns.INCREMENT
 import com.meepoffaith.hextrapats.init.Patterns.INVERT
+import com.meepoffaith.hextrapats.init.Patterns.MAX
+import com.meepoffaith.hextrapats.init.Patterns.MIN
 import com.meepoffaith.hextrapats.init.Patterns.NORMALIZE
 import com.meepoffaith.hextrapats.init.Patterns.ROT_ABOUT_X
 import com.meepoffaith.hextrapats.init.Patterns.ROT_ABOUT_Y
@@ -46,7 +49,7 @@ import java.util.function.UnaryOperator
 import kotlin.math.cos
 import kotlin.math.sin
 
-class Vec3Arithmetic : Arithmetic {
+object Vec3Arithmetic : Arithmetic {
     private val OPS = listOf(
         ROT_ABOUT_X,
         ROT_ABOUT_Y,
@@ -69,7 +72,9 @@ class Vec3Arithmetic : Arithmetic {
         VEC_SET_Z,
         VEC_LEN,
         ROUND_INT,
-        ROUND_EXACT
+        ROUND_EXACT,
+        MIN,
+        MAX
     )
 
     override fun arithName() = "hextrapats_vec3_math"
@@ -122,6 +127,7 @@ class Vec3Arithmetic : Arithmetic {
         }
         ROUND_INT -> makeVecToVec{ v -> v.round() }
         ROUND_EXACT -> makeVecNumToVec{ v, n -> v.roundToInterval(n) }
+        MIN, MAX -> make2Fallback(pattern)
         else -> throw InvalidOperatorException("$pattern is not a valid operator in Arithmetic $this.")
     }
 
@@ -139,4 +145,6 @@ class Vec3Arithmetic : Arithmetic {
 
     fun makeVecVecToNum(op: BiFunction<Vec3d, Vec3d, Double>) = OperatorBinary(MultiPreds.all(VEC3))
     { i: Iota, j: Iota -> DoubleIota(op.apply(Operator.downcast(i, VEC3).vec3, Operator.downcast(j, VEC3).vec3)) }
+
+    fun make2Fallback(pattern: HexPattern) = OperatorHextraVec3Delegating(null, pattern)
 }
