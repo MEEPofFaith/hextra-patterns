@@ -13,6 +13,7 @@
     "hextrapats_stackmanip.title": "咒法新增：栈操作",
     "hextrapats_vecmanip.title": "向量操作",
     "hextrapats_basics.title": "咒法新增：基础图案",
+    "hextrapats_categorization.title": "实体归类",
   },
   hextrapats: {
     page: {
@@ -76,6 +77,14 @@
         "round/": {
           int: "将数舍入至最近的整数。传入向量时分别舍入各分量。",
           exact: "将第一个数舍入至最近的第二个数的倍数。传入向量时分别舍入各分量。",
+        },
+        min: {
+          "1": "返回两数中的较小者。",
+          "2": "操作如下：$(li)若栈顶为两个数，返回其中较小者。$(li)若为一个数和一个向量，移除数并将其与向量各分量比较。$(li)若为两个向量，取各分量中较小者组成向量（如 (3, 8, 5), (4, 2, 9) → (3, 2, 5)）。",
+        },
+        max: {
+          "1": "返回两数中的较大者。",
+          "2": "操作如下：$(li)若栈顶为两个数，返回其中较大者。$(li)若为一个数和一个向量，移除数并将其与向量各分量比较。$(li)若为两个向量，取各分量中较大者组成向量。",
         },
       },
       vec_math: {
@@ -171,6 +180,7 @@
         index_for_each: "与$(l:patterns/meta#hexcasting:for_each)$(action)托特之策略/$类似，但被遍历列表的各独立栈会额外将所选元素的下标压入栈顶。",
         main_for_each: "与$(l:patterns/meta#hexcasting:for_each)$(action)托特之策略/$类似，但遍历会直接以主栈为运行环境，而非为各项单独复制新栈。",
         main_index_for_each: "与$(l:patterns/hextrapats_meta#hextrapats:index_for_each)$(action)杰胡提之策略/$类似，但遍历会直接以主栈为运行环境，而非为各项单独复制新栈。",
+        waste_ops: "若$(l:patterns/meta#hexcasting:thanatos)剩余的可执行图案/$数小于所给数，则和$(l:patterns/meta#hexcasting:halt)$(action)卡戎之策略/$一样强制停止$(thing)咒术/$。",
       },
       stackmanip: {
         capsizing: "将栈顶元素移至栈底。",
@@ -198,6 +208,15 @@
             yaw: "将栈顶实体变为其身体朝向的偏航角，以弧度计。相关文献又提到了所谓的 $(l:patterns/hextrapats_basics#hextrapats:entity/look.yaw)$(action)F3/$。",
           },
           body_yaw: "将栈顶实体变为其身体朝向的偏航角。相关文献又提到了所谓的 $(l:patterns/hextrapats_basics#hextrapats:entity/look_angles)$(action)F3/$。",
+        },
+      },
+      categorization: {
+        "check_entity/": {
+          animal: "若所给实体$(l:patterns/entities#hexcasting:get_entity/animal)是动物/$，返回 True；否则返回 False。",
+          monster: "若所给实体$(l:patterns/entities#hexcasting:get_entity/monster)是怪物/$，返回 True；否则返回 False。",
+          item: "若所给实体$(l:patterns/entities#hexcasting:get_entity/item)是物品/$，返回 True；否则返回 False。",
+          player: "若所给实体$(l:patterns/entities#hexcasting:get_entity/player)是玩家/$，返回 True；否则返回 False。",
+          living: "若所给实体$(l:patterns/entities#hexcasting:get_entity/living)是生物/$，返回 True；否则返回 False。",
         },
       },
     },
@@ -319,6 +338,16 @@
           body_yaw: "六分仪之纯化",
         },
         mask_list: "养鸟人之策略",
+        waste_ops: "塔纳托斯之策略",
+        min: "较小之馏化",
+        max: "较大之馏化",
+        "check_entity/": {
+          animal: "类别之纯化：动物",
+          monster: "类别之纯化：怪物",
+          item: "类别之纯化：物品",
+          player: "类别之纯化：玩家",
+          living: "类别之纯化：生物",
+        },
       },
       "book.hextrapats:": {
         haha_ha_one: "向量之精思，+1/-1型",
@@ -356,6 +385,13 @@
           num: "空无之精思：数集合",
           vec: "空无之精思：向量集合",
           entity: "空无之精思：实体集合",
+        },
+        "check_entity/": {
+          animal: "类别之纯化：动物",
+          monster: "类别之纯化：怪物",
+          item: "类别之纯化：物品",
+          player: "类别之纯化：玩家",
+          living: "类别之纯化：生物",
         },
       },
     },
